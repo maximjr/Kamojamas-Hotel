@@ -8,7 +8,7 @@ export default defineConfig(({mode}) => {
     plugins: [react(), tailwindcss()],
     resolve: {
       alias: {
-        '@': path.resolve(__dirname, '.'),
+        '@': path.resolve(__dirname, './src'),
       },
     },
     server: {
@@ -19,22 +19,7 @@ export default defineConfig(({mode}) => {
       target: 'esnext',
       minify: 'esbuild',
       cssMinify: true,
-      rollupOptions: {
-        output: {
-          manualChunks: {
-            'vendor-react': ['react', 'react-dom', 'react-router-dom'],
-            'vendor-firebase': ['firebase/app', 'firebase/auth', 'firebase/firestore', 'firebase/functions'],
-            'vendor-charts': ['recharts'],
-            'vendor-motion': ['motion'],
-            'admin-grm': [
-              'src/features/admin/grm/GuestDashboard.tsx',
-              'src/features/admin/grm/GuestProfileView.tsx'
-            ],
-            'admin-rooms': ['src/features/admin/RoomsTab.tsx'],
-            'admin-analytics': ['src/features/admin/AnalyticsTab.tsx'],
-          }
-        }
-      }
+      chunkSizeWarningLimit: 1500
     }
   };
 });
