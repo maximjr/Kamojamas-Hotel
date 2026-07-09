@@ -1,3 +1,4 @@
+import { OptimizedImage } from "./OptimizedImage";
 import { motion, useScroll, useTransform } from "motion/react";
 import { useRef } from "react";
 
@@ -23,7 +24,7 @@ const Hero = () => {
           style={{ y: bgY, willChange: 'transform' }}
           className="absolute inset-0"
         >
-          <img
+          <OptimizedImage
             src="https://i.imgur.com/zKrTKst.jpeg"
             alt="Kamojamas Villa Hotel & Suite luxury facade in Abakaliki"
             className="w-full h-full object-cover origin-top"

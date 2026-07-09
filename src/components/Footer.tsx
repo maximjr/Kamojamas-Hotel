@@ -3,6 +3,17 @@ import { Link } from "react-router-dom";
 import React from "react";
 
 const Footer = React.memo(() => {
+  const preloadRoute = (path: string) => {
+    switch (path) {
+      case '/': return import("../pages/Home");
+      case '/rooms': return import("../pages/RoomsSuites");
+      case '/restaurant': return import("../pages/Restaurant");
+      case '/vip-bar': return import("../pages/VipBar");
+      case '/about': return import("../pages/AboutUs");
+      case '/contact': return import("../pages/ContactUs");
+    }
+  };
+
   return (
     <footer className="bg-oxblood text-white pt-32 pb-16 overflow-hidden relative">
       {/* Background Decor */}
@@ -47,7 +58,7 @@ const Footer = React.memo(() => {
               ].map((link, idx) => (
                 <li key={link.name} className="group flex items-center gap-3 cursor-pointer">
                   <div className="w-4 h-px bg-white/10 group-hover:bg-gold group-hover:w-8 transition-all duration-300" />
-                  <Link to={link.href} className="text-white/60 group-hover:text-gold transition-colors text-xs font-medium tracking-wide uppercase">{link.name}</Link>
+                  <Link to={link.href} onMouseEnter={() => preloadRoute(link.href)} className="text-white/60 group-hover:text-gold transition-colors text-xs font-medium tracking-wide uppercase">{link.name}</Link>
                 </li>
               ))}
             </ul>

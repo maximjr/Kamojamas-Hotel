@@ -12,7 +12,7 @@ interface SEOProps {
 
 export default function SEO({ title, description, name = "KAMOJAMAS Villa Hotel & Suite", type = "website", image, url, breadcrumbs }: SEOProps) {
   const fullTitle = `${title} | ${name}`;
-  const defaultImage = "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fit=crop&q=80&w=1200";
+  const defaultImage = "https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?auto=format&fm=webp&q=75&fit=crop&q=80&w=1200";
 
   const breadcrumbSchema = breadcrumbs && breadcrumbs.length > 0 ? {
     "@context": "https://schema.org",

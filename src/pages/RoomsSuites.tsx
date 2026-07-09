@@ -1,3 +1,4 @@
+import { OptimizedImage } from "../components/OptimizedImage";
 import { AnimatedPage } from "../components/AnimatedPage";
 import { motion } from "motion/react";
 import Rooms from "../components/Rooms";
@@ -18,8 +19,8 @@ const RoomsSuites = () => {
       {/* Mini Hero */}
       <section className="relative pt-40 pb-24 md:pt-48 md:pb-32 overflow-hidden bg-oxblood">
          <div className="absolute inset-0 z-0">
-             <img 
-               src="https://images.unsplash.com/photo-1590490359683-658d3d23f972?auto=format&fit=crop&q=80&w=2000"
+             <OptimizedImage 
+               src="https://images.unsplash.com/photo-1590490359683-658d3d23f972?auto=format&fm=webp&q=75&fit=crop&q=80&w=2000"
                alt="Premium luxury rooms and suites at Kamojamas Abakaliki"
                className="w-full h-full object-cover opacity-40 blur-[2px]"
                referrerPolicy="no-referrer"

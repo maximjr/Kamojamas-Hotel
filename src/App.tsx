@@ -10,9 +10,11 @@ import Navbar from "./components/Navbar";
 import Footer from "./components/Footer";
 import { ProtectedRoute, AdminRoute } from "./components/ProtectedRoute";
 import { VisitorTracker } from "./components/VisitorTracker";
-import GuestMessagingWidget from "./components/GuestMessagingWidget";
 
 import { useAuth } from "./contexts/AuthContext";
+
+// Lazy Loaded Components
+const GuestMessagingWidget = lazy(() => import("./components/GuestMessagingWidget"));
 
 // Lazy Loaded Pages
 const Home = lazy(() => import("./pages/Home"));
@@ -158,7 +160,9 @@ function AppContent() {
         </div>
 
         <Footer />
-        <GuestMessagingWidget />
+        <Suspense fallback={null}>
+          <GuestMessagingWidget />
+        </Suspense>
       </motion.div>
     </div>
   );

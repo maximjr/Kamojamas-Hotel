@@ -63,52 +63,64 @@ export default function Admin() {
        return;
     }
 
-    const resQuery = query(collection(db, "reservations"), orderBy("createdAt", "desc"), limit(50));
-    const unsubRes = onSnapshot(resQuery, (snapshot) => {
-        setReservations(snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })));
-    }, (error) => {
-        // Silent block
-    });
+    const needsReservations = ["overview", "rooms", "users", "analytics"].includes(activeTab);
+    const needsUsers = ["users", "staff"].includes(activeTab);
+    const needsLogs = ["overview", "activity", "staff"].includes(activeTab);
+    const needsVisitors = ["overview", "visitors"].includes(activeTab);
+    const needsStats = ["overview", "analytics"].includes(activeTab);
 
-    const usersQuery = query(collection(db, "users"), orderBy("createdAt", "desc"), limit(100));
-    const unsubUsers = onSnapshot(usersQuery, (snapshot) => {
-        if (!isInitialMount.current) {
-            snapshot.docChanges().forEach((change) => {
-                if (change.type === "added") {
-                    addNotification(`New user registered: ${change.doc.data().name}`);
-                }
-            });
-        }
-        setUsers(snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })));
-    }, (error) => {
-        // Silent block for permission mismatch
-    });
+    let unsubRes = () => {};
+    let unsubUsers = () => {};
+    let unsubLogs = () => {};
+    let unsubVisitors = () => {};
+    let unsubStats = () => {};
 
-    const logsQuery = query(collection(db, "userActivityLogs"), orderBy("timestamp", "desc"), limit(200));
-    const unsubLogs = onSnapshot(logsQuery, (snapshot) => {
-        setActivityLogs(snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })));
-    }, (error) => {
-        // Silent block
-    });
+    if (needsReservations) {
+      const resQuery = query(collection(db, "reservations"), orderBy("createdAt", "desc"), limit(50));
+      unsubRes = onSnapshot(resQuery, (snapshot) => {
+          setReservations(snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })));
+      }, (error) => {});
+    }
 
-    const visitorsQuery = query(collection(db, "activeVisitors"), orderBy("lastActive", "desc"), limit(100));
-    const unsubVisitors = onSnapshot(visitorsQuery, (snapshot) => {
-        const now = Date.now();
-        const active = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }))
-           .filter((v: any) => v.lastActive && (now - v.lastActive.toMillis()) < 40000); 
-        setActiveVisitors(active);
-    }, (error) => {
-        // Silent block
-    });
+    if (needsUsers) {
+      const usersQuery = query(collection(db, "users"), orderBy("createdAt", "desc"), limit(100));
+      unsubUsers = onSnapshot(usersQuery, (snapshot) => {
+          if (!isInitialMount.current) {
+              snapshot.docChanges().forEach((change) => {
+                  if (change.type === "added") {
+                      addNotification(`New user registered: ${change.doc.data().name}`);
+                  }
+              });
+          }
+          setUsers(snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })));
+      }, (error) => {});
+    }
 
-    const statsRef = doc(db, "dashboardStats", "overview");
-    const unsubStats = onSnapshot(statsRef, (docSnap) => {
-        if (docSnap.exists()) {
-           setDashboardStats(docSnap.data());
-        }
-    }, (error) => {
-        // Silent block
-    });
+    if (needsLogs) {
+      const logsQuery = query(collection(db, "userActivityLogs"), orderBy("timestamp", "desc"), limit(200));
+      unsubLogs = onSnapshot(logsQuery, (snapshot) => {
+          setActivityLogs(snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })));
+      }, (error) => {});
+    }
+
+    if (needsVisitors) {
+      const visitorsQuery = query(collection(db, "activeVisitors"), orderBy("lastActive", "desc"), limit(100));
+      unsubVisitors = onSnapshot(visitorsQuery, (snapshot) => {
+          const now = Date.now();
+          const active = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }))
+             .filter((v: any) => v.lastActive && (now - v.lastActive.toMillis()) < 40000); 
+          setActiveVisitors(active);
+      }, (error) => {});
+    }
+
+    if (needsStats) {
+      const statsRef = doc(db, "dashboardStats", "overview");
+      unsubStats = onSnapshot(statsRef, (docSnap) => {
+          if (docSnap.exists()) {
+             setDashboardStats(docSnap.data());
+          }
+      }, (error) => {});
+    }
 
     const notifQuery = query(collection(db, "notifications"), orderBy("createdAt", "desc"), limit(50));
     const unsubNotifs = onSnapshot(notifQuery, (snapshot) => {
@@ -119,9 +131,7 @@ export default function Admin() {
            message: typeof n.message === 'string' ? n.message : 'New Notif',
            time: getDate(n.createdAt)
         })));
-    }, (error) => {
-        // Silent block
-    });
+    }, (error) => {});
     
     setLoading(false);
 
@@ -133,7 +143,7 @@ export default function Admin() {
        unsubStats();
        unsubNotifs();
     };
-  }, [userData?.role, hasRole]);
+  }, [userData?.role, hasRole, activeTab]);
 
   const addNotification = (message: string) => {
       // Disabled local client notifications, we use firestore notifications now

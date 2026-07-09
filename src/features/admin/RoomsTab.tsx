@@ -1,3 +1,4 @@
+import { OptimizedImage } from "../../components/OptimizedImage";
 import React, { useState, useMemo } from "react";
 import { 
   Search, Plus, Copy, Edit2, Archive, EyeOff, Eye, Trash2, ShieldAlert, Image as ImageIcon,
@@ -182,7 +183,7 @@ export function RoomsTab({ rooms, reservations = [] }: { rooms: RoomData[], rese
                     <div className="flex items-center gap-4">
                       <div className="w-12 h-12 rounded-lg overflow-hidden bg-gray-100 shrink-0 border border-gray-200">
                         {room.thumbnail ? (
-                          <img src={room.thumbnail} alt={room.roomName} className="w-full h-full object-cover" />
+                          <OptimizedImage src={room.thumbnail} alt={room.roomName} className="w-full h-full object-cover" />
                         ) : (
                           <div className="w-full h-full flex items-center justify-center text-gray-400">
                             <ImageIcon size={20} />
@@ -527,7 +528,7 @@ function RoomEditorModal({ isOpen, onClose, room, userId, rooms }: { isOpen: boo
                 />
                 {formData.thumbnail && (
                   <div className="mt-3 w-32 h-20 rounded-lg overflow-hidden border border-gray-200">
-                    <img src={formData.thumbnail} className="w-full h-full object-cover" alt="Preview" />
+                    <OptimizedImage src={formData.thumbnail} className="w-full h-full object-cover" alt="Preview" />
                   </div>
                 )}
               </div>

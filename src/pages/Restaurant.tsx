@@ -1,3 +1,4 @@
+import { OptimizedImage } from "../components/OptimizedImage";
 import { AnimatedPage } from "../components/AnimatedPage";
 import { motion } from "motion/react";
 import SEO from "../components/SEO";
@@ -17,8 +18,8 @@ const Restaurant = () => {
       {/* Mini Hero */}
       <section className="relative pt-40 pb-24 md:pt-48 md:pb-32 overflow-hidden bg-oxblood">
          <div className="absolute inset-0 z-0">
-             <img 
-               src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fit=crop&q=80&w=2000"
+             <OptimizedImage 
+               src="https://images.unsplash.com/photo-1514933651103-005eec06c04b?auto=format&fm=webp&q=75&fit=crop&q=80&w=2000"
                alt="Fine dining and exquisite restaurant at Kamojamas Abakaliki"
                className="w-full h-full object-cover opacity-40 blur-[2px]"
                referrerPolicy="no-referrer"
@@ -83,8 +84,8 @@ const Restaurant = () => {
                 transition={{ duration: 1 }}
                 className="aspect-[4/5] bg-oxblood relative overflow-hidden shadow-2xl p-2 border border-gray-100 bg-white"
              >
-                <img 
-                   src="https://images.unsplash.com/photo-1544148103-0773bf10d330?auto=format&fit=crop&q=80&w=800" 
+                <OptimizedImage 
+                   src="https://images.unsplash.com/photo-1544148103-0773bf10d330?auto=format&fm=webp&q=75&fit=crop&q=80&w=800" 
                    alt="Gourmet culinary presentation and gastronomy plating at Kamojamas Restaurant, Abakaliki" 
                    className="w-full h-full object-cover grayscale opacity-90 hover:grayscale-0 hover:scale-105 transition-all duration-1000" 
                    referrerPolicy="no-referrer"

@@ -24,7 +24,7 @@ export function OptimizedImage({ alt, src, className, loading = "lazy", ...props
       src={src}
       alt={alt}
       className={className}
-      loading={loading}
+      loading={loading} decoding="async"
       {...props}
     />
   );

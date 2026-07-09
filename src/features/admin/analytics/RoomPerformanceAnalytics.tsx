@@ -16,7 +16,7 @@ interface RoomPerformanceAnalyticsProps {
 
 const BAR_COLORS = ['#4F46E5', '#F59E0B', '#1E3A8A', '#047857', '#6D28D9'];
 
-export function RoomPerformanceAnalytics({ roomPerformance }: RoomPerformanceAnalyticsProps) {
+export const RoomPerformanceAnalytics = React.memo(function RoomPerformanceAnalytics({ roomPerformance }: RoomPerformanceAnalyticsProps) {
   
   const formattedDataForGraph = useMemo(() => {
     return roomPerformance.map(rp => ({
@@ -240,4 +240,4 @@ export function RoomPerformanceAnalytics({ roomPerformance }: RoomPerformanceAna
 
     </div>
   );
-}
+});

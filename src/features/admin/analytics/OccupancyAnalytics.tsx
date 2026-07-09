@@ -17,7 +17,7 @@ interface OccupancyAnalyticsProps {
 
 const SHADES = ['#4F46E5', '#A62639', '#D1495B', '#EDAE49', '#00798C'];
 
-export function OccupancyAnalytics({ trends, kpis, totalRooms }: OccupancyAnalyticsProps) {
+export const OccupancyAnalytics = React.memo(function OccupancyAnalytics({ trends, kpis, totalRooms }: OccupancyAnalyticsProps) {
   // Let's compute weekday vs weekend occupancy
   const weekdayWeekendOccupancy = useMemo(() => {
     let weekdaySum = 0;
@@ -238,4 +238,4 @@ export function OccupancyAnalytics({ trends, kpis, totalRooms }: OccupancyAnalyt
 
     </div>
   );
-}
+});

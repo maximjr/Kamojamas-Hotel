@@ -1,3 +1,4 @@
+import { OptimizedImage } from "./OptimizedImage";
 import { motion } from "motion/react";
 import { Link } from "react-router-dom";
 
@@ -59,7 +60,7 @@ const VipSection = () => {
             className="relative lg:pl-6"
           >
             <div className="aspect-[4/5] bg-black relative overflow-hidden shadow-2xl p-2 border border-white/15">
-              <img 
+              <OptimizedImage 
                 src="https://i.imgur.com/QRO3cDt.jpeg" 
                 alt="Cozy upscale seating and gold-styled furniture in the Kamojamas VIP lounge room" 
                 className="w-full h-full object-cover hover:scale-105 transition-all duration-1000" 

@@ -1,3 +1,4 @@
+import { OptimizedImage } from "../components/OptimizedImage";
 import { AnimatedPage } from "../components/AnimatedPage";
 import { motion } from "motion/react";
 import Contact from "../components/Contact";
@@ -19,8 +20,8 @@ const ContactUs = () => {
       {/* Mini Hero */}
       <section className="relative pt-40 pb-24 md:pt-48 md:pb-32 overflow-hidden bg-oxblood">
          <div className="absolute inset-0 z-0">
-             <img 
-               src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fit=crop&q=80&w=2000"
+             <OptimizedImage 
+               src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?auto=format&fm=webp&q=75&fit=crop&q=80&w=2000"
                alt="Contact KAMOJAMAS"
                className="w-full h-full object-cover opacity-40 blur-[2px]"
                referrerPolicy="no-referrer"

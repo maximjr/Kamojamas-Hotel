@@ -1,3 +1,4 @@
+import { OptimizedImage } from "../components/OptimizedImage";
 import { AnimatedPage } from "../components/AnimatedPage";
 import { motion } from "motion/react";
 import { Link } from "react-router-dom";
@@ -18,8 +19,8 @@ const VipBar = () => {
       {/* Mini Hero */}
       <section className="relative pt-40 pb-24 md:pt-48 md:pb-32 overflow-hidden bg-black">
          <div className="absolute inset-0 z-0">
-             <img 
-               src="https://images.unsplash.com/photo-1549447477-d5ab7dff75b7?auto=format&fit=crop&q=80&w=2000"
+             <OptimizedImage 
+               src="https://images.unsplash.com/photo-1549447477-d5ab7dff75b7?auto=format&fm=webp&q=75&fit=crop&q=80&w=2000"
                alt="Ultra-premium luxury VIP Bar and lounge interior at Kamojamas Abakaliki"
                className="w-full h-full object-cover opacity-30 blur-[2px]"
                referrerPolicy="no-referrer"
@@ -69,7 +70,7 @@ const VipBar = () => {
                 transition={{ duration: 1 }}
                 className="aspect-[4/5] bg-black relative overflow-hidden shadow-2xl p-2 border border-white/10"
              >
-                <img 
+                <OptimizedImage 
                    src="https://i.imgur.com/gsk1niS.jpeg" 
                    alt="Cozy upscale seating and gold-styled furniture in the Kamojamas VIP lounge room" 
                    className="w-full h-full object-cover hover:scale-105 transition-all duration-1000" 

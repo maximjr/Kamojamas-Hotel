@@ -3,9 +3,12 @@ import { collection, query, orderBy, onSnapshot, where } from 'firebase/firestor
 import { db } from '../lib/firebase';
 import { RoomData } from '../types';
 
+let cachedRooms: RoomData[] | null = null;
+let roomsSubscriberCount = 0;
+
 export function useRooms(includeUnpublished: boolean = false) {
-  const [rooms, setRooms] = useState<RoomData[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [rooms, setRooms] = useState<RoomData[]>(cachedRooms || []);
+  const [loading, setLoading] = useState(!cachedRooms);
 
   useEffect(() => {
     if (!db) {
@@ -15,11 +18,11 @@ export function useRooms(includeUnpublished: boolean = false) {
        return;
     }
 
+    roomsSubscriberCount++;
     console.log("useRooms: Fetching 'rooms' collection...");
     const q = query(collection(db, 'rooms'));
     
     const unsub = onSnapshot(q, async (snapshot) => {
-        console.log(`useRooms: received snapshot with ${snapshot.docs.length} rooms`);
         if (!snapshot.empty) {
             let fetchedRooms = snapshot.docs.map(doc => {
               const data = doc.data();
@@ -57,24 +60,30 @@ export function useRooms(includeUnpublished: boolean = false) {
               return r;
             }).filter(r => !r.isArchived);
             
-            if (!includeUnpublished) {
-                fetchedRooms = fetchedRooms.filter(r => r.isPublished);
-            }
-            
             fetchedRooms.sort((a, b) => a.pricePerNight - b.pricePerNight);
-            setRooms(fetchedRooms);
+            cachedRooms = fetchedRooms;
+            
+            if (!includeUnpublished) {
+                setRooms(fetchedRooms.filter(r => r.isPublished));
+            } else {
+                setRooms(fetchedRooms);
+            }
         } else {
             setRooms([]);
+            cachedRooms = [];
         }
         setLoading(false);
     }, (error) => {
         console.error("useRooms snapshot error:", error);
-        setRooms([]);
+        setRooms(cachedRooms || []);
         setLoading(false);
     });
 
-    return () => unsub();
-  }, []);
+    return () => {
+        roomsSubscriberCount--;
+        unsub();
+    };
+  }, [includeUnpublished]);
 
   return { rooms, loading };
 }

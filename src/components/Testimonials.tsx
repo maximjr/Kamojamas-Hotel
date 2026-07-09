@@ -1,3 +1,4 @@
+import { OptimizedImage } from "./OptimizedImage";
 import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { Star, ChevronLeft, ChevronRight } from "lucide-react";
@@ -133,7 +134,7 @@ const Testimonials = () => {
               
               <div className="flex flex-col items-center gap-4 mt-auto">
                 <div className="relative">
-                  <img
+                  <OptimizedImage
                     src={reviews[currentIndex].image}
                     alt={`${reviews[currentIndex].name}, verified guest review`}
                     className="w-16 h-16 md:w-20 md:h-20 object-cover ring-2 ring-gold/30 rounded-full"

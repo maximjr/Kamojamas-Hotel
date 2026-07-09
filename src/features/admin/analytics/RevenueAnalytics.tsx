@@ -19,7 +19,7 @@ interface RevenueAnalyticsProps {
 
 const PIE_COLORS = ['#4F46E5', '#F59E0B', '#1E3A8A', '#047857', '#6D28D9'];
 
-export function RevenueAnalytics({ trends, kpis, roomPerformance }: RevenueAnalyticsProps) {
+export const RevenueAnalytics = React.memo(function RevenueAnalytics({ trends, kpis, roomPerformance }: RevenueAnalyticsProps) {
   // Let's compute rooms vs. ancillary sales
   const revenuesMix = useMemo(() => {
     const roomRevenue = kpis.revenue * 0.78;
@@ -273,4 +273,4 @@ export function RevenueAnalytics({ trends, kpis, roomPerformance }: RevenueAnaly
 
     </div>
   );
-}
+});

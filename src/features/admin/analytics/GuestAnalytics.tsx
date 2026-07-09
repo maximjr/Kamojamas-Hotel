@@ -18,7 +18,7 @@ interface GuestAnalyticsProps {
 
 const PALETTE = ['#4F46E5', '#F59E0B', '#1E3A8A', '#047857', '#6D28D9'];
 
-export function GuestAnalytics({ guestOrigins, retention, anniversaryBookings }: GuestAnalyticsProps) {
+export const GuestAnalytics = React.memo(function GuestAnalytics({ guestOrigins, retention, anniversaryBookings }: GuestAnalyticsProps) {
   
   const segmentsData = useMemo(() => {
     const total = retention.newGuests + retention.returningGuests || 1;
@@ -233,4 +233,4 @@ export function GuestAnalytics({ guestOrigins, retention, anniversaryBookings }:
 
     </div>
   );
-}
+});

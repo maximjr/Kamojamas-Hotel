@@ -1,3 +1,4 @@
+import { OptimizedImage } from "./OptimizedImage";
 import { motion, AnimatePresence } from "motion/react";
 import { useState } from "react";
 import { Plus, Minus } from "lucide-react";
@@ -52,8 +53,8 @@ const FAQ = () => {
                Find answers to the most common queries our guests have. For any other questions or personalized requests, our digital concierge is available 24/7.
              </p>
              <div className="relative overflow-hidden aspect-[4/3] shadow-lg group">
-                <img 
-                   src="https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fit=crop&q=80&w=800" 
+                <OptimizedImage 
+                   src="https://images.unsplash.com/photo-1540518614846-7eded433c457?auto=format&fm=webp&q=75&fit=crop&q=80&w=800" 
                    alt="Elegant 24/7 guest service and front desk lobby concierge at Kamojamas Villa Hotel & Suite" 
                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-[1.5s]"
                    referrerPolicy="no-referrer"

@@ -1,3 +1,4 @@
+import { OptimizedImage } from "./OptimizedImage";
 import { motion } from "motion/react";
 import { Link } from "react-router-dom";
 
@@ -17,7 +18,7 @@ const RestaurantSection = () => {
             className="order-2 lg:order-1 relative"
           >
             <div className="aspect-[4/5] bg-oxblood relative overflow-hidden shadow-2xl p-2 border border-gray-100 bg-white group">
-              <img 
+              <OptimizedImage 
                 src="https://i.imgur.com/GSbdhWp.jpeg" 
                 alt="Gourmet dining culinary presentation at Kamojamas Restaurant" 
                 className="w-full h-full object-cover group-hover:scale-105 transition-all duration-1000" 

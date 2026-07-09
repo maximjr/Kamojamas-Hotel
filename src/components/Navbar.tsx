@@ -51,6 +51,19 @@ const Navbar = React.memo(() => {
     { name: "Contact", href: "/contact" },
   ];
 
+  const preloadRoute = (path: string) => {
+    switch (path) {
+      case '/': return import("../pages/Home");
+      case '/rooms': return import("../pages/RoomsSuites");
+      case '/about': return import("../pages/AboutUs");
+      case '/contact': return import("../pages/ContactUs");
+      case '/booking': return import("../pages/Booking");
+      case '/auth': return import("../pages/Auth");
+      case '/dashboard': return import("../pages/Dashboard");
+      case '/admin': return import("../pages/Admin");
+    }
+  };
+
   const handleLinkClick = () => {
     setIsMobileMenuOpen(false);
     window.scrollTo(0, 0);
@@ -68,7 +81,7 @@ const Navbar = React.memo(() => {
         <div className="container mx-auto px-6 md:px-12 flex justify-between items-center">
           {/* Logo - Left Side */}
           <div className="flex flex-col items-start lg:w-auto z-50 transition-all duration-300">
-            <Link to="/" onClick={handleLinkClick}>
+            <Link to="/" onClick={handleLinkClick} onMouseEnter={() => preloadRoute('/')}>
               <span className="text-xl md:text-2xl font-serif font-light tracking-[0.4em] uppercase block">
                 KAMOJAMAS
               </span>
@@ -89,6 +102,7 @@ const Navbar = React.memo(() => {
                 <Link 
                    key={link.name} 
                    to={link.href} 
+                   onMouseEnter={() => preloadRoute(link.href)}
                    className={`hover:text-gold transition-colors ${location.pathname === link.href ? 'text-gold' : 'text-white/80'}`}
                 >
                   {link.name}
@@ -132,6 +146,7 @@ const Navbar = React.memo(() => {
                             <Link
                               to="/admin"
                               onClick={() => setIsProfileOpen(false)}
+                              onMouseEnter={() => preloadRoute('/admin')}
                               className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/5 hover:text-gold text-white/80 transition-all text-[11px] uppercase tracking-wider font-semibold"
                             >
                               <ShieldCheck size={14} className="text-gold" />
@@ -142,6 +157,7 @@ const Navbar = React.memo(() => {
                           <Link
                             to="/dashboard"
                             onClick={() => setIsProfileOpen(false)}
+                            onMouseEnter={() => preloadRoute('/dashboard')}
                             className="flex items-center gap-3 px-3 py-2.5 rounded-xl hover:bg-white/5 hover:text-gold text-white/80 transition-all text-[11px] uppercase tracking-wider font-semibold"
                           >
                             <LayoutDashboard size={14} className="text-gold" />
@@ -166,13 +182,14 @@ const Navbar = React.memo(() => {
               ) : (
                 <Link 
                   to="/auth" 
+                  onMouseEnter={() => preloadRoute('/auth')}
                   className={`hover:text-gold transition-colors ${location.pathname === '/auth' ? 'text-gold' : 'text-white/80'}`}
                 >
                   Sign In
                 </Link>
               )}
 
-              <Link to="/booking">
+              <Link to="/booking" onMouseEnter={() => preloadRoute('/booking')}>
                 <button className="bg-gold text-oxblood px-8 py-3 text-[11px] uppercase tracking-[0.2em] font-bold hover:bg-white hover:text-oxblood hover:shadow-[0_0_30px_rgba(212,175,55,0.5)] transition-all duration-500 rounded-full ml-4 lg:ml-6 shadow-[0_4px_20px_rgba(212,175,55,0.3)] relative overflow-hidden group">
                   <span className="relative z-10">Book Now</span>
                   <div className="absolute inset-0 bg-white/40 translate-x-[-150%] skew-x-[-45deg] group-hover:animate-[shine_1s_ease-in-out] z-0" />
@@ -220,6 +237,7 @@ const Navbar = React.memo(() => {
                   key={link.name}
                   to={link.href}
                   onClick={handleLinkClick}
+                  onMouseEnter={() => preloadRoute(link.href)}
                   className={`text-xl uppercase tracking-[0.2em] font-serif transition-colors ${location.pathname === link.href ? 'text-gold' : 'hover:text-gold text-white/80'}`}
                 >
                   {link.name}
@@ -232,6 +250,7 @@ const Navbar = React.memo(() => {
                     <Link
                       to="/admin"
                       onClick={handleLinkClick}
+                      onMouseEnter={() => preloadRoute('/admin')}
                       className={`text-lg uppercase tracking-[0.15em] font-semibold transition-colors flex items-center gap-2 ${location.pathname === '/admin' ? 'text-gold' : 'hover:text-gold text-white/80'}`}
                     >
                       <ShieldCheck size={16} className="text-gold" />
@@ -241,6 +260,7 @@ const Navbar = React.memo(() => {
                   <Link
                     to="/dashboard"
                     onClick={handleLinkClick}
+                    onMouseEnter={() => preloadRoute('/dashboard')}
                     className={`text-lg uppercase tracking-[0.15em] font-semibold transition-colors flex items-center gap-2 ${location.pathname === '/dashboard' ? 'text-gold' : 'hover:text-gold text-white/80'}`}
                   >
                     <LayoutDashboard size={16} className="text-gold" />
@@ -258,13 +278,14 @@ const Navbar = React.memo(() => {
                 <Link
                   to="/auth"
                   onClick={handleLinkClick}
+                  onMouseEnter={() => preloadRoute('/auth')}
                   className={`text-xl uppercase tracking-[0.2em] font-serif transition-colors ${location.pathname === '/auth' ? 'text-gold' : 'hover:text-gold text-white/80'}`}
                 >
                   Sign In
                 </Link>
               )}
 
-              <Link to="/booking" onClick={handleLinkClick} className="w-full max-w-xs pt-4">
+              <Link to="/booking" onClick={handleLinkClick} onMouseEnter={() => preloadRoute('/booking')} className="w-full max-w-xs pt-4">
                 <button className="w-full py-4 bg-gold text-oxblood uppercase tracking-[0.2em] font-bold text-xs rounded-full shadow-[0_0_20px_rgba(212,175,55,0.3)]">
                   Reserve Suite
                 </button>

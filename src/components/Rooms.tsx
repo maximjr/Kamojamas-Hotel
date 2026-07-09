@@ -1,3 +1,4 @@
+import { OptimizedImage } from "./OptimizedImage";
 import { motion, useScroll, useTransform } from "motion/react";
 import { Link } from "react-router-dom";
 import React, { useRef } from "react";
@@ -16,7 +17,7 @@ const RoomCard = React.memo(({ room, i, scrollYProgress }: { room: any, i: numbe
       className="group cursor-pointer bg-white p-3 shadow-xl hover:shadow-2xl transition-all duration-700 hover:-translate-y-2 border border-gray-100 flex flex-col"
     >
       <div className="relative overflow-hidden aspect-[4/5] mb-6 rounded-sm shadow-inner">
-        <img
+        <OptimizedImage
           src={room.thumbnail}
           alt={`${room.roomName} luxury guest suite at Kamojamas Villa Hotel & Suite in Abakaliki`}
           className="w-full h-full object-cover transition-transform duration-[1.5s] group-hover:scale-[1.15]"

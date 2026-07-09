@@ -1,3 +1,4 @@
+import { OptimizedImage } from "../components/OptimizedImage";
 import { AnimatedPage } from "../components/AnimatedPage";
 import { motion } from "motion/react";
 import About from "../components/About";
@@ -18,8 +19,8 @@ const AboutUs = () => {
       {/* Mini Hero */}
       <section className="relative pt-40 pb-24 md:pt-48 md:pb-32 overflow-hidden bg-oxblood">
          <div className="absolute inset-0 z-0">
-             <img 
-               src="https://images.unsplash.com/photo-1542314831-c6a4d142104d?auto=format&fit=crop&q=80&w=2000"
+             <OptimizedImage 
+               src="https://images.unsplash.com/photo-1542314831-c6a4d142104d?auto=format&fm=webp&q=75&fit=crop&q=80&w=2000"
                alt="Kamojamas Villa Hotel history and premium architecture"
                className="w-full h-full object-cover opacity-40 blur-[2px]"
                referrerPolicy="no-referrer"
