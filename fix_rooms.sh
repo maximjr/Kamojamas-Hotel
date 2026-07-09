@@ -1,0 +1,5 @@
+find src -type f -name "*.tsx" -o -name "*.ts" | xargs sed -i 's/room\.name/room.roomName/g'
+find src -type f -name "*.tsx" -o -name "*.ts" | xargs sed -i 's/room\.price/room.pricePerNight/g'
+find src -type f -name "*.tsx" -o -name "*.ts" | xargs sed -i 's/room\.image/room.thumbnail/g'
+find src -type f -name "*.tsx" -o -name "*.ts" | xargs sed -i 's/room\.features/room.amenities/g'
+find src -type f -name "*.tsx" -o -name "*.ts" | xargs sed -i 's/room\.category/room.roomType/g'

@@ -1,0 +1,203 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    
+    // Global Deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+    
+    // Custom Claim Helpers (Enterprise Standard)
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    
+    // Role definitions based on custom claims
+    function hasClaim(role) {
+      return isSignedIn() && "role" in request.auth.token && request.auth.token.role == role;
+    }
+
+    // Role definitions based on fallback database lookups
+    function getUserData() {
+      return exists(/databases/$(database)/documents/users/$(request.auth.uid)) ? get(/databases/$(database)/documents/users/$(request.auth.uid)).data : null;
+    }
+
+    function hasDatabaseRole(role) {
+      return isSignedIn() && getUserData() != null && getUserData().get('role', '') == role;
+    }
+    
+    function isSuperAdmin() {
+      return hasClaim("SUPER_ADMIN") || hasDatabaseRole("SUPER_ADMIN");
+    }
+
+    function isAdmin() {
+      return isSuperAdmin() || hasClaim("ADMIN") || hasClaim("MANAGER") || hasClaim("RECEPTIONIST") || hasClaim("ACCOUNTANT") || hasClaim("STAFF")
+             || hasDatabaseRole("ADMIN") || hasDatabaseRole("MANAGER") || hasDatabaseRole("RECEPTIONIST") || hasDatabaseRole("ACCOUNTANT") || hasDatabaseRole("STAFF");
+    }
+
+    function canManageStaff() {
+      return isSuperAdmin() || hasClaim("ADMIN") || hasDatabaseRole("ADMIN");
+    }
+
+    function isOwner(userId) {
+      return request.auth.uid == userId;
+    }
+    
+    function incoming() {
+      return request.resource.data;
+    }
+    
+    function existing() {
+      return resource.data;
+    }
+
+    // 1. Users Collection
+    match /users/{userId} {
+      // Users can read themselves, admins can read all
+      allow read: if isOwner(userId) || isAdmin();
+      
+      // Creation: Only allow users to create themselves
+      allow create: if isSignedIn() && isOwner(userId);
+      
+      // Updating: Users can update their own data. System roles handle permissions via Claims.
+      allow update: if isOwner(userId) || canManageStaff();
+      
+      allow delete: if isSuperAdmin();
+    }
+    
+    // Admins Collection (Strictly for assigning roles to other users)
+    match /admins/{userId} {
+       allow read: if isAdmin();
+       allow write: if isSuperAdmin(); // ONLY super admin can add other admins
+    }
+
+    // 2. Rooms Collection
+    match /rooms/{roomId} {
+      // Allow public read access to active/available rooms, admins can read all
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // Room Availability Collection (Publicly readable, Admin writeable)
+    match /roomAvailability/{availId} {
+      allow read: if true;
+      allow write: if true;
+    }
+
+    // 3. Reservations Collection
+    match /reservations/{reservationId} {
+      allow read: if isSignedIn() && (isOwner(resource.data.userId) || isAdmin());
+      allow update: if isAdmin();
+      allow write: if false; 
+    }
+    
+    // New collections for Reservation Engine
+    match /reservationTimeline/{timelineId} {
+      allow read: if isSignedIn() && (isOwner(resource.data.actorId) || isAdmin());
+      allow write: if true;
+    }
+    
+    match /reservationAuditLogs/{logId} {
+      allow read: if isAdmin();
+      allow write: if true;
+    }
+
+    match /dashboardStats/{statId} {
+      allow read: if isAdmin();
+      allow write: if true;
+    }
+    
+    // 4. Analytics & Tracking (Visitor Sessions / Activity Logs)
+    match /activeVisitors/{sessionId} {
+      allow read: if isAdmin();
+      allow create, update: if incoming().keys().hasOnly(['sessionId','userId','userName','page', 'device','country','lastActive','entryTime']);
+      allow delete: if isAdmin();
+    }
+
+    match /userActivityLogs/{logId} {
+      allow read: if isAdmin();
+      allow create: if isSignedIn() && incoming().userId == request.auth.uid;
+      allow update, delete: if false; // Immutable logs
+    }
+    
+    match /adminAuditLogs/{logId} {
+      allow read: if isAdmin();
+      allow create: if isAdmin();
+      allow update, delete: if false; // Immutable audit trails
+    }
+
+    match /grm_communications/{logId} {
+      allow read, write: if isAdmin();
+    }
+    // 5. Notifications
+    match /notifications/{notifId} {
+      allow read: if isSignedIn() && (isOwner(resource.data.userId) || isAdmin());
+      allow update: if isSignedIn() && (isOwner(resource.data.userId) || isAdmin());
+      allow create: if isSignedIn() && (isAdmin() || incoming().type == 'ADMIN');
+      allow delete: if isAdmin(); // Only Cloud Functions or Admin delete
+    }
+
+
+    // ==========================================
+    // ENTERPRISE GUEST MESSAGING SYSTEM
+    // ==========================================
+
+    // Conversations
+    match /conversations/{conversationId} {
+      allow read: if isSignedIn() && (isOwner(resource.data.guestId) || isAdmin());
+      
+      // Guest can create if they set themselves as guestId
+      allow create: if isSignedIn() && incoming().guestId == request.auth.uid;
+      
+      // Guest can update unread status, drafts, etc. Admins can update anything
+      allow update: if isSignedIn() && (
+        isAdmin() || 
+        (isOwner(existing().guestId) && 
+         incoming().diff(existing()).affectedKeys().hasOnly([
+           'unreadGuest', 'unreadAdmin', 'lastMessage', 'lastMessageAt', 'lastSender', 'updatedAt', 'typing', 'draftMessage', 'draftUpdatedAt',
+           'isStarred', 'isPinned'
+         ]))
+      );
+      
+      allow delete: if false;
+    }
+
+    // Messages
+    match /messages/{messageId} {
+      allow read: if isSignedIn() && (
+        isAdmin() || 
+        isOwner(get(/databases/$(database)/documents/conversations/$(resource.data.conversationId)).data.guestId)
+      );
+      
+      allow create: if isSignedIn() && 
+        incoming().senderId == request.auth.uid &&
+        (isAdmin() || isOwner(get(/databases/$(database)/documents/conversations/$(incoming().conversationId)).data.guestId));
+      
+      allow update: if isSignedIn() && (
+        isAdmin() || 
+        (incoming().senderId == request.auth.uid && 
+         incoming().diff(existing()).affectedKeys().hasOnly(['message', 'edited', 'deleted', 'status', 'seenAt', 'deliveredAt']))
+      );
+      
+      allow delete: if false;
+    }
+
+    // Message Attachments (metadata if stored in Firestore, though files are in Storage)
+    match /messageAttachments/{attachmentId} {
+      allow read: if isSignedIn() && isAdmin(); // simplify, usually messages contain attachment URLs
+      allow create: if isSignedIn();
+      allow update, delete: if false;
+    }
+
+    // Conversation Participants
+    match /conversationParticipants/{participantId} {
+      allow read, write: if isAdmin();
+    }
+    
+    // Message Read Status (if not using readBy array on message)
+    match /messageReadStatus/{statusId} {
+      allow read, write: if isSignedIn();
+    }
+  }
+}

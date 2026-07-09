@@ -1,0 +1,6 @@
+src/components/GuestMessagingWidget.tsx(49,60): error TS18047: 'user' is possibly 'null'.
+src/components/GuestMessagingWidget.tsx(59,13): error TS7034: Variable 'newAttachments' implicitly has type 'any[]' in some locations where its type cannot be determined.
+src/components/GuestMessagingWidget.tsx(65,43): error TS7005: Variable 'newAttachments' implicitly has an 'any[]' type.
+src/features/admin/MessagesTab.tsx(42,62): error TS18047: 'user' is possibly 'null'.
+src/features/admin/MessagesTab.tsx(52,13): error TS7034: Variable 'newAttachments' implicitly has type 'any[]' in some locations where its type cannot be determined.
+src/features/admin/MessagesTab.tsx(58,43): error TS7005: Variable 'newAttachments' implicitly has an 'any[]' type.

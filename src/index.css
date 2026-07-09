@@ -1,0 +1,142 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "DM Sans", sans-serif;
+  
+  /* Primary Brand Colors */
+  --color-oxblood: #4A0404;
+  --color-gold: #D4AF37;
+  --color-gold-light: #F4C430;
+  --color-gold-dark: #AF8C45;
+  --color-paper: #FAFAFA;
+  
+  /* Neutral / Surface Colors */
+  --color-surface: #FFFFFF;
+  --color-surface-hover: #F8F9FA;
+  --color-surface-active: #F1F3F5;
+  
+  /* Semantic Colors */
+  --color-success: #059669;
+  --color-success-bg: #ECFDF5;
+  --color-warning: #D97706;
+  --color-warning-bg: #FFFBEB;
+  --color-error: #DC2626;
+  --color-error-bg: #FEF2F2;
+  --color-info: #2563EB;
+  --color-info-bg: #EFF6FF;
+
+  /* Typography Colors */
+  --color-text-primary: #111827;
+  --color-text-secondary: #4B5563;
+  --color-text-tertiary: #9CA3AF;
+  
+  /* Interface Tokens */
+  --radius-sm: 0.125rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
+}
+
+@layer base {
+  body {
+    @apply font-sans antialiased text-gray-900 bg-paper;
+  }
+}
+
+@layer components {
+  /* Button System */
+  .btn {
+    @apply inline-flex items-center justify-center font-bold tracking-widest uppercase text-xs transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  
+  .btn-primary {
+    @apply inline-flex items-center justify-center font-bold tracking-widest uppercase text-xs transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed bg-gold text-oxblood hover:bg-gold-light focus:ring-gold;
+  }
+  
+  .btn-secondary {
+    @apply inline-flex items-center justify-center font-bold tracking-widest uppercase text-xs transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed bg-oxblood text-white hover:bg-oxblood/90 focus:ring-oxblood;
+  }
+  
+  .btn-outline {
+    @apply inline-flex items-center justify-center font-bold tracking-widest uppercase text-xs transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed border border-oxblood/20 text-oxblood hover:bg-oxblood hover:text-white focus:ring-oxblood;
+  }
+  
+  .btn-ghost {
+    @apply inline-flex items-center justify-center font-bold tracking-widest uppercase text-xs transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed text-oxblood hover:bg-oxblood/5 focus:ring-oxblood;
+  }
+
+  /* Form Elements */
+  .input-field {
+    @apply w-full border border-gray-200 rounded-md bg-white text-sm focus:ring-2 focus:ring-gold focus:border-gold transition-colors duration-200 disabled:bg-gray-50 disabled:text-gray-500;
+  }
+  
+  .label-text {
+    @apply block text-[10px] uppercase tracking-widest text-gray-500 font-bold mb-2;
+  }
+  
+  /* Cards */
+  .card {
+    @apply bg-white rounded-xl shadow-sm border border-gray-100 overflow-hidden transition-all duration-300 hover:shadow-md;
+  }
+}
+
+/* iOS Safari fixes */
+@supports (-webkit-touch-callout: none) {
+  .min-h-screen {
+    min-height: -webkit-fill-available;
+  }
+}
+
+/* Fix iOS backdrop-blur performance */
+.backdrop-blur-sm,
+.backdrop-blur-md,
+.backdrop-blur-lg,
+.backdrop-blur-xl {
+  -webkit-transform: translateZ(0);
+  transform: translateZ(0);
+  will-change: transform, backdrop-filter;
+}
+
+.luxury-border {
+  border: 1px solid rgba(212, 175, 55, 0.2);
+}
+
+.cinematic-overlay {
+  background: linear-gradient(to bottom, rgba(74, 4, 4, 0.4) 0%, rgba(74, 4, 4, 0.8) 100%);
+}
+
+.gold-glow {
+  box-shadow: 0 0 20px rgba(212, 175, 55, 0.2);
+}
+
+.luxury-text-gradient {
+  @apply bg-clip-text text-transparent bg-gradient-to-r from-gold to-gold-light;
+}
+
+/* Custom smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html, *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes shine {
+  0% { transform: translateX(-150%) skewX(-45deg); }
+  100% { transform: translateX(200%) skewX(-45deg); }
+}

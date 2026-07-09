@@ -1,0 +1,10 @@
+{
+  "name": "KAMOJAMAS Villa Hotel & Suite",
+  "description": "An outstanding, modern, high-end luxury hotel website for KAMOJAMAS Villa Hotel & Suite. Cinematic experience with premium amenities and elegant suites.",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
